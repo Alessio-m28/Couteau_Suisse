@@ -36,19 +36,19 @@ namespace Couteau_Suisse
 
                     if (choixConversion == "1")
                     {
-                        BinaryToDecimal();
+                        Console.Write($"Le résultat est: {BinaryToDecimal()}\n\n");
                     }
                     else if(choixConversion == "2")
                     {
-
+                        Console.Write($"Le résultat est: {DecimalToBinary()}\n\n");
                     }
                     else if(choixConversion == "3")
                     {
-
+                        Console.Write($"Le résultat est: {HexaToDecimal()}\n\n");
                     }
                     else if (choixConversion == "4")
                     {
-
+                        Console.Write($"Le résultat est: {DecimalToHex()}\n\n");
                     }
                     else if (choixConversion == "5")
                     {
@@ -180,23 +180,115 @@ namespace Couteau_Suisse
         {
             double resultat = 0;
 
-            List<double> binaire = new List<double>();
+            List<int> binaire = new List<int>();
             Console.Write("Veillez entrer un chiffre a convertir: ");
             string nbrToConvert = Console.ReadLine();
+            int puissance = 0;
 
-            
-           
-                foreach(char c in nbrToConvert)
-                {
-                    binaire.Add(c);
-                }
-            
-            for(int i = 0; i < binaire.Count; i++)
+            foreach(char c in nbrToConvert)
             {
-                resultat += binaire[i] * Math.Pow(2, i);
+                if(c == 1 || c == 0)
+                {
+                    int bit = c - '0';
+                    binaire.Add(bit);
+                }
+            }
+            
+            for(int i = binaire.Count - 1; i >= 0; i--)
+            {
+                resultat += binaire[i] * (int)Math.Pow(2, puissance);
+                puissance++;
             }
 
             return resultat;
+        }
+
+        static string DecimalToBinary()
+        {
+            int resultat = 0;
+            Console.Write("Veillez entrer un chiffre a convertir: ");
+            int nbrToConvert = int.Parse(Console.ReadLine());
+            List<int> binaire = new List<int>();
+
+            while(nbrToConvert > 0)
+            {
+                resultat = nbrToConvert % 2;
+                nbrToConvert = nbrToConvert / 2;
+                binaire.Insert(0, resultat);
+            }
+
+            string resultatColle = string.Join("", binaire);
+            return resultatColle;
+        }
+
+        static int HexaToDecimal()
+        {
+            Console.Write("Veillez entrer un chiffre a convertir: ");
+            string nbrToConvert = Console.ReadLine();
+            nbrToConvert = nbrToConvert.ToUpper();
+            List<int> hexa = new List<int>();
+
+            foreach(char c in nbrToConvert)
+            {
+                if (c >= '0' && c <= '9')
+                { 
+                    int bit = c - '0';
+                    hexa.Add(bit);
+                }
+                else if(c >= 'A' && c <= 'F')
+                {
+                    hexa.Add(c - 'A' + 10);
+                }
+            }
+
+            int resultat = 0;
+
+            for(int i = 0;  i < hexa.Count; i++)
+            {
+                if(i == 0)
+                {
+                    resultat = hexa[i];
+                }
+
+                else 
+                {
+                    resultat = (resultat*16) + hexa[i];
+                }
+            }
+
+            return resultat;
+
+        }
+
+        static string DecimalToHex()
+        {
+            int resultat = 0;
+            
+            string resultatLettre = "";
+            Console.Write("Veillez entrer un chiffre a convertir: ");
+            int nbrToConvert = int.Parse(Console.ReadLine());
+            List<string> dec = new List<string>();
+
+            while (nbrToConvert > 0)
+            {
+               
+                resultat = nbrToConvert % 16;
+                if (nbrToConvert >= 10 && nbrToConvert <= 15)
+                {
+                    resultat = (char)('A' + (resultat - 10));
+                    resultatLettre = resultat.ToString();
+                    dec.Insert(0, resultatLettre);
+                }
+                else
+                {
+                    dec.Insert(0, resultat.ToString());
+                }
+                
+                nbrToConvert = nbrToConvert / 16;
+            }
+
+            string resultatColle = string.Join("", dec);
+            return resultatColle;
         }
     }
 }
